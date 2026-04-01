@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대치 에듀플렉스 매니저 허브</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B0F1A;
+  --card: #111827;
+  --surface: #151D2E;
+  --card-hover: #1A2235;
+  --blue: #3B82F6;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+  --violet: #8B5CF6;
+  --cyan: #06B6D4;
+  --pink: #EC4899;
+  --orange: #F97316;
+  --indigo: #6366F1;
+  --text: #F1F5F9;
+  --text2: #94A3B8;
+  --text3: #64748B;
+  --border: rgba(148,163,184,0.08);
+  --border2: rgba(148,163,184,0.15);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--text3);border-radius:10px}
+
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* Header */
+.header{padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(11,15,26,0.92);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;flex-shrink:0}
+.header-left{display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;background:linear-gradient(135deg,var(--blue),var(--violet));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;font-weight:800;font-size:15px;color:white}
+.brand h1{font-family:'Outfit',sans-serif;font-size:17px;font-weight:700;letter-spacing:-0.5px;line-height:1.2}
+.brand p{font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.header-right{display:flex;align-items:center;gap:8px}
+.clock{font-family:'Outfit',sans-serif;font-size:12px;color:var(--text2);background:var(--surface);padding:6px 12px;border-radius:8px;border:1px solid var(--border)}
+.mgr-select{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--text);font-size:12px;outline:none}
+
+/* Layout */
+.layout{display:flex;flex:1;min-height:0}
+
+/* Sidebar */
+.sidebar{width:185px;min-width:185px;border-right:1px solid var(--border);padding:14px 8px;background:rgba(11,15,26,0.5);display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:var(--radius-sm);cursor:pointer;font-size:12.5px;color:var(--text2);font-weight:400;border:1px solid transparent;transition:all 0.2s;position:relative}
+.nav-item:hover{background:var(--card);color:var(--text)}
+.nav-item.active{background:rgba(59,130,246,0.08);color:var(--blue);border-color:rgba(59,130,246,0.12);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:16px;background:var(--blue);border-radius:0 3px 3px 0}
+.nav-icon{font-size:13px;width:16px;text-align:center}
+.sidebar-footer{margin-top:auto;padding:10px;border-top:1px solid var(--border)}
+.sidebar-footer .label{font-size:9px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.sidebar-user{display:flex;align-items:center;gap:8px}
+.sidebar-avatar{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.sidebar-name{font-size:11px;font-weight:600;color:var(--text)}
+.sidebar-role{font-size:9px;color:var(--text3)}
+
+/* Content */
+.content{flex:1;padding:24px 28px;overflow-y:auto}
+.page{display:none}.page.active{display:block}
+.page-title{font-family:'Outfit',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.5px;margin-bottom:4px}
+.page-desc{color:var(--text3);font-size:13px;margin-bottom:24px}
+
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all 0.3s;margin-bottom:16px}
+.card:hover{border-color:var(--border2)}
+.card-title{font-size:14px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title .extra{margin-left:auto;font-size:11px;color:var(--blue);cursor:pointer}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;position:relative;overflow:hidden;cursor:pointer;transition:all 0.3s}
+.stat:hover{transform:translateY(-2px);border-color:var(--border2)}
+.stat-bar{position:absolute;top:0;left:0;right:0;height:2px}
+.stat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.stat-label{font-size:12px;color:var(--text3)}
+.stat-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stat-val{font-family:'Outfit',sans-serif;font-size:28px;font-weight:700;letter-spacing:-1px}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* Grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.g-auto{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+
+/* Quick links */
+.qlink{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border-radius:12px;border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:all 0.2s;text-align:center}
+.qlink:hover{transform:translateY(-2px);border-color:var(--border2)}
+.qlink-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.qlink-name{font-size:10.5px;font-weight:500;color:var(--text2)}
+
+/* List items */
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border:none}
+.list-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0}
+.list-body{flex:1;min-width:0}
+.list-main{font-size:13px;font-weight:500}
+.list-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.tag{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:500;flex-shrink:0}
+
+/* Check items */
+.check{display:flex;align-items:center;gap:11px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.check:last-child{border:none}
+.check-box{width:19px;height:19px;border-radius:6px;border:2px solid var(--text3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;transition:all 0.2s}
+.check.done .check-box{background:var(--emerald);border-color:var(--emerald);color:white}
+.check.done .check-text{text-decoration:line-through;color:var(--text3)}
+.check-text{font-size:12.5px;color:var(--text2);flex:1}
+.check-due{font-size:10px;color:var(--text3)}
+.check-del{font-size:13px;color:var(--text3);cursor:pointer;padding:0 3px}
+
+/* Folder tree */
+.cat-header{display:flex;align-items:center;gap:12px;padding:14px 20px;cursor:pointer;transition:background 0.2s}
+.cat-header:hover{background:rgba(148,163,184,0.03)}
+.cat-icon-wrap{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cat-name{font-size:14px;font-weight:600}
+.cat-desc{font-size:11px;color:var(--text3);margin-top:2px}
+.cat-meta{font-size:10px;padding:3px 9px;border-radius:8px}
+.cat-arrow{font-size:11px;color:var(--text3);transition:transform 0.2s}
+.cat-body{padding:0 20px 16px;border-top:1px solid var(--border)}
+.folder-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:7px;font-size:12.5px;color:var(--text2);cursor:pointer;transition:all 0.15s}
+.folder-row:hover{background:var(--surface);color:var(--text)}
+.folder-row.indent{padding-left:36px;font-size:12px;color:var(--text3)}
+.folder-row.indent:hover{color:var(--text2)}
+
+/* Manager card */
+.mgr-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;transition:all 0.25s}
+.mgr-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.mgr-top{display:flex;align-items:center;gap:11px}
+.mgr-avatar{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}
+.mgr-name{font-size:14px;font-weight:600}
+.mgr-role{font-size:11px;color:var(--text3);margin-top:1px}
+.mgr-actions{margin-left:auto;display:flex;gap:5px}
+.mgr-btn{font-size:14px;cursor:pointer;color:var(--text3);padding:3px;background:none;border:none}
+.mgr-tags{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
+.mgr-tag{font-size:9px;padding:2px 7px;border-radius:6px;background:rgba(148,163,184,0.08);color:var(--text3)}
+
+/* Forms */
+.input{width:100%;padding:9px 13px;border-radius:var(--radius-sm);border:1px solid var(--border2);background:var(--surface);color:var(--text);font-size:12.5px;outline:none}
+.input:focus{border-color:var(--blue)}
+textarea.input{resize:vertical;min-height:70px;line-height:1.6}
+.btn{padding:7px 16px;border-radius:8px;border:none;font-size:12px;font-weight:600;cursor:pointer;transition:opacity 0.2s}
+.btn:hover{opacity:0.85}
+.btn-blue{background:var(--blue);color:white}
+.btn-green{background:var(--emerald);color:white}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text2)}
+.color-dot{width:22px;height:22px;border-radius:6px;cursor:pointer;border:2px solid transparent;display:inline-block}
+.color-dot.sel{border-color:white}
+
+/* Announce */
+.ann-item{padding:14px 0;border-bottom:1px solid var(--border)}
+.ann-item:last-child{border:none}
+.ann-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.ann-badge{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600}
+.ann-title{font-size:13px;font-weight:600}
+.ann-content{font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:5px}
+.ann-meta{font-size:10px;color:var(--text3)}
+.ann-del{margin-left:auto;font-size:13px;color:var(--text3);cursor:pointer}
+
+/* Schedule link */
+.sched-link{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s}
+.sched-link:hover{background:var(--surface)}
+.sched-icon{font-size:17px}
+.sched-name{font-size:12.5px;font-weight:500}
+.sched-desc{font-size:10.5px;color:var(--text3)}
+.sched-block{padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);margin-bottom:9px;cursor:pointer;transition:all 0.2s}
+.sched-block:hover{border-color:var(--border2)}
+.sched-block-title{font-size:13px;font-weight:600}
+.sched-block-desc{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* Doc section */
+.doc-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.doc-sec-title{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.doc-sec-bar{width:4px;height:14px;border-radius:2px}
+.doc-file{padding:7px 9px;font-size:12px;color:var(--text2);border-radius:6px;cursor:pointer;transition:all 0.15s}
+.doc-file:hover{background:var(--surface);color:var(--text)}
+
+/* Responsive */
+@media(max-width:900px){.sidebar{display:none}.content{padding:20px 16px}}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script>
+// ===== DATA =====
+const LS_KEY = "eduplex_";
+function load(key, def) { try { const v = localStorage.getItem(LS_KEY + key); return v ? JSON.parse(v) : def; } catch(e) { return def; } }
+function save(key, val) { try { localStorage.setItem(LS_KEY + key, JSON.stringify(val)); } catch(e) {} }
+
+const COLORS = ["#3B82F6","#10B981","#F59E0B","#EF4444","#8B5CF6","#EC4899","#06B6D4","#F97316","#14B8A6","#6366F1","#84CC16","#D946EF","#22D3EE","#0EA5E9","#A855F7","#FB923C"];
+const ROLES = ["CM","TM","VP","인턴"];
+
+const DEFAULT_MGRS = [
+  {id:"m1",name:"강지혜",role:"CM",color:"#3B82F6"},{id:"m2",name:"강효민",role:"VP",color:"#7C3AED"},
+  {id:"m3",name:"권승모",role:"TM",color:"#8B5CF6"},{id:"m4",name:"김찬호",role:"CM",color:"#22D3EE"},
+  {id:"m5",name:"김하선",role:"CM",color:"#F472B6"},{id:"m6",name:"성예린",role:"CM",color:"#14B8A6"},
+  {id:"m7",name:"안성균",role:"CM",color:"#F97316"},{id:"m8",name:"이상배",role:"TM",color:"#EF4444"},
+  {id:"m9",name:"이영주",role:"인턴",color:"#A3E635"},{id:"m10",name:"이준호",role:"CM",color:"#0EA5E9"},
+  {id:"m11",name:"이지영",role:"CM",color:"#84CC16"},{id:"m12",name:"정승인",role:"CM",color:"#D946EF"},
+  {id:"m13",name:"조효근",role:"CM",color:"#FB923C"},
+];
+
+const FOLDERS = [
+  {id:"f1",cat:"01_학생관리",icon:"👨‍🎓",color:"#3B82F6",desc:"재원생 DB, 학부모 관리, 내방·대기",
+    folders:[{n:"대치_학생관리",ch:["1관 학생 DB/","매니저 교육/","원본DB/","대치 1관 개별지도","대치 1관 관리 페이지"]},{n:"학생관리현황"},{n:"학부모관리"}],
+    files:["대기 관리 시트","학부모 내방 체크 시트","대치_내부 학생 형제 자매...","대치_학생 TYPE, MBIT..."]},
+  {id:"f2",cat:"02_개별지도·튜터",icon:"📐",color:"#8B5CF6",desc:"면담, 튜터 DB, 시간표, DC 코치",
+    folders:[{n:"개별지도관리",ch:["기타/","대치_DC 튜터 관리/","수업 피드백/","개별지도 면담일지","학교별 포트폴리오","개별지도시간표_대치_튜...","단관표(2026ver)","대치_개별지도 순회","숙제 및 특이사항 요약","일일시간표","튜터 스케줄","튜터 DB","튜터 DB(최종)"]},{n:"DC 코치 관리"}],
+    files:["학습실 순회시트"]},
+  {id:"f3",cat:"03_수업·교재·학습",icon:"📚",color:"#10B981",desc:"교재 분석, 학습 관리, 시험 대비, 방학",
+    folders:[{n:"교재분석"},{n:"학습관리"},{n:"시험 대비 자료"},{n:"방학관리"}],files:[]},
+  {id:"f4",cat:"04_성적·분석",icon:"📈",color:"#F59E0B",desc:"학생별 성적 데이터, 학교 분석, 모의고사",
+    folders:[{n:"성적관리",ch:["[직영_대치] OOOM_관리...","[직영_대치]OOOM_성적...(여러 버전)","2024_학생별성적데이터(여러 버전)","2024_학생성적_2학기(여러 버전)","수내점 모고분석프로그램"]},{n:"학교분석"}],files:[]},
+  {id:"f5",cat:"05_상담·면담",icon:"💬",color:"#EC4899",desc:"신호등 회의, 부원장 면담, 내방 상담",
+    folders:[{n:"신호등 회의",ch:["구버전/","신호등 회의 양식 (매니저별 개별 시트)"]},{n:"내방상담 일정 관리"}],
+    files:["부원장 면담 관리 시트"]},
+  {id:"f6",cat:"06_일정·스케줄",icon:"🗓️",color:"#06B6D4",desc:"지점 일정, 주간/팀/포트, 근무 시간",
+    folders:[{n:"일정",ch:["대치_주말 근무 시간 공유","대치_지점 일정_2025년","대치_학사일정 및 부교재...(여러 버전)"]},{n:"주간/팀/포트",ch:["주간계획표/ (매니저별 폴더)","팀스케줄러/","포트폴리오/"]}],
+    files:["1관 외출일지"]},
+  {id:"f7",cat:"07_보고·회의",icon:"📋",color:"#F97316",desc:"월간 보고, 전략 보고서, 회의록",
+    folders:[{n:"월간 보고 양식",ch:["매니저별 개인 폴더"]},{n:"전략보고서"},{n:"회의록",ch:["회의록.xlsx"]}],files:[]},
+  {id:"f8",cat:"08_운영·행정",icon:"🏢",color:"#6366F1",desc:"지점 운영, 서류 양식, 회비, 좌석 배치",
+    folders:[{n:"지점운영",ch:["2025 대치 회비내역표","대치_매출장부_2021년","대치_소개_복회_이벤트...","대치_수시정시입시결과취...","대치_주말 관리 양식","대치_지점 공용 사이트 아...","대치_학습실, 사물함 좌석...","대치_회비내역표_2024년"]},{n:"서류 양식 공유"},{n:"지점 스터디"}],
+    files:["에듀큐브 출석 인증용.apk","제목 없는 스프레드시트"]},
+];
+
+const DEFAULT_TASKS = [
+  {id:1,text:"신호등 회의 양식 작성",done:false,due:"오늘"},
+  {id:2,text:"주간계획표 제출",done:false,due:"오늘"},
+  {id:3,text:"월간 보고 작성",done:false,due:"4/3"},
+  {id:4,text:"학부모 내방 체크 시트 업데이트",done:true,due:"완료"},
+  {id:5,text:"튜터 스케줄 확인",done:false,due:"4/2"},
+];
+
+const DEFAULT_ANNS = [
+  {id:1,title:"4월 학사일정 공유",author:"강효민VP",date:"2026-04-01",priority:"normal",content:"4월 학사일정 및 부교재 배포 일정 확인 바랍니다."},
+  {id:2,title:"신호등 회의 양식 업데이트",author:"강효민VP",date:"2026-03-28",priority:"important",content:"신호등 회의 양식이 업데이트되었습니다. 각 매니저별 양식 확인해주세요."},
+  {id:3,title:"주말 근무 시간 변경 안내",author:"강효민VP",date:"2026-03-25",priority:"urgent",content:"4월부터 주말 근무 시간이 변경됩니다. 대치_주말 근무 시간 공유 시트 확인."},
+];
+
+const DEFAULT_COUNSEL = [
+  {id:1,student:"김○○",type:"학부모 상담",mgr:"강지혜",date:"2026-04-01",status:"예정",signal:"yellow",note:"수학 성적 하락 관련"},
+  {id:2,student:"이○○",type:"면담",mgr:"권승모",date:"2026-03-31",status:"완료",signal:"green",note:"학습 태도 개선 확인"},
+  {id:3,student:"박○○",type:"신호등 회의",mgr:"성예린",date:"2026-03-30",status:"완료",signal:"red",note:"3일 연속 결석, 학부모 연락 필요"},
+  {id:4,student:"최○○",type:"내방 상담",mgr:"안성균",date:"2026-03-29",status:"완료",signal:"green",note:"정기 내방, 수업 만족"},
+];
+
+// ===== STATE =====
+let state = {
+  tab: "home",
+  managers: load("mgrs", DEFAULT_MGRS),
+  currentMgr: null,
+  tasks: load("tasks", DEFAULT_TASKS),
+  announcements: load("anns", DEFAULT_ANNS),
+  counsel: load("counsel", DEFAULT_COUNSEL),
+  expandedCats: ["f1"],
+  expandedSubs: {},
+  editingMgr: null,
+  showAddMgr: false,
+  newMgr: {name:"",role:"CM",color:COLORS[0]},
+  deleteConfirm: null,
+  newTask: "",
+  newAnnounce: "",
+};
+state.currentMgr = state.managers[0] || DEFAULT_MGRS[0];
+
+function setState(updates) {
+  Object.assign(state, updates);
+  if (updates.managers) save("mgrs", state.managers);
+  if (updates.tasks) save("tasks", state.tasks);
+  if (updates.announcements) save("anns", state.announcements);
+  if (updates.counsel) save("counsel", state.counsel);
+  render();
+}
+
+// ===== HELPERS =====
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  if (attrs) Object.entries(attrs).forEach(([k,v]) => {
+    if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === "className") el.className = v;
+    else if (k === "innerHTML") el.innerHTML = v;
+    else el.setAttribute(k, v);
+  });
+  children.flat(Infinity).forEach(c => { if (c != null) el.append(typeof c === "string" ? document.createTextNode(c) : c); });
+  return el;
+}
+
+function clock() {
+  const n=new Date(),d=["일","월","화","수","목","금","토"];
+  return `${n.getFullYear()}.${String(n.getMonth()+1).padStart(2,"0")}.${String(n.getDate()).padStart(2,"0")} (${d[n.getDay()]}) ${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}`;
+}
+
+function statCard(icon,label,value,sub,color) {
+  return h("div",{className:"stat",onMouseenter:e=>{e.currentTarget.style.boxShadow=`0 0 25px ${color}15`},onMouseleave:e=>{e.currentTarget.style.boxShadow=""}},
+    h("div",{className:"stat-bar",style:{background:`linear-gradient(90deg,${color},transparent)`}}),
+    h("div",{className:"stat-head"},h("span",{className:"stat-label"},label),h("div",{className:"stat-icon",style:{background:`${color}1a`,color}},icon)),
+    h("div",{className:"stat-val"},String(value)),
+    h("div",{className:"stat-sub"},sub)
+  );
+}
+
+// ===== TABS =====
+const TABS=[
+  {id:"home",label:"홈",icon:"⬡"},{id:"folders",label:"공유폴더",icon:"⬢"},
+  {id:"counsel",label:"상담·회의",icon:"◈"},{id:"schedule",label:"스케줄",icon:"◇"},
+  {id:"announce",label:"공지·소통",icon:"◆"},{id:"docs",label:"문서·양식",icon:"▣"},
+  {id:"team",label:"팀 관리",icon:"◎"},
+];
+
+// ===== PAGES =====
+function pageHome() {
+  const m = state.currentMgr;
+  const qlinks = [
+    {name:"신호등 회의",icon:"🚦",c:"#F59E0B",tab:"counsel"},{name:"주간계획표",icon:"📅",c:"#3B82F6",tab:"schedule"},
+    {name:"월간 보고",icon:"📊",c:"#8B5CF6",tab:"docs"},{name:"학부모 내방",icon:"👨‍👩‍👧",c:"#10B981",tab:"counsel"},
+    {name:"공유폴더",icon:"📁",c:"#06B6D4",tab:"folders"},{name:"팀 관리",icon:"👥",c:"#EC4899",tab:"team"},
+  ];
+  return h("div",{},
+    h("h2",{className:"page-title"},`👋 ${m.name} ${m.role}님, 좋은 하루입니다`),
+    h("p",{className:"page-desc"},"대치 에듀플렉스 매니저 업무 허브"),
+    h("div",{className:"stats"},
+      statCard("👥","매니저",state.managers.length,`CM ${state.managers.filter(x=>x.role==="CM").length} · TM ${state.managers.filter(x=>x.role==="TM").length}`,"#3B82F6"),
+      statCard("📁","공유 폴더","8","카테고리 정리 완료","#10B981"),
+      statCard("💬","상담 대기",state.counsel.filter(c=>c.status==="예정").length,"이번 주 예정","#F59E0B"),
+      statCard("☑️","할 일",state.tasks.filter(t=>!t.done).length,"미완료 항목","#EC4899"),
+    ),
+    h("div",{className:"g2"},
+      h("div",{className:"card"},
+        h("div",{className:"card-title"},h("span",null,"⚡")," 자주 쓰는 시트"),
+        h("div",{style:{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"9px"}},
+          ...qlinks.map(q=>h("div",{className:"qlink",onClick:()=>setState({tab:q.tab})},
+            h("div",{className:"qlink-icon",style:{background:`${q.c}1a`,color:q.c}},q.icon),
+            h("span",{className:"qlink-name"},q.name)
+          ))
+        )
+      ),
+      h("div",{className:"card"},
+        h("div",{className:"card-title"},h("span",null,"☑️")," 할 일"),
+        h("div",{style:{display:"flex",gap:"7px",marginBottom:"12px"}},
+          h("input",{className:"input",style:{flex:"1"},placeholder:"새 할 일 추가...",value:state.newTask,onInput:e=>{state.newTask=e.target.value},onKeydown:e=>{
+            if(e.key==="Enter"&&state.newTask.trim()){setState({tasks:[...state.tasks,{id:Date.now(),text:state.newTask,done:false,due:"미정"}],newTask:""});}
+          }})
+        ),
+        ...state.tasks.map(t=>h("div",{className:`check${t.done?" done":""}`,onClick:()=>setState({tasks:state.tasks.map(x=>x.id===t.id?{...x,done:!x.done}:x)})},
+          h("div",{className:"check-box"},t.done?"✓":""),
+          h("span",{className:"check-text"},t.text),
+          h("span",{className:"check-due",style:{color:t.due==="오늘"?"var(--rose)":""}},t.due),
+          h("span",{className:"check-del",onClick:e=>{e.stopPropagation();setState({tasks:state.tasks.filter(x=>x.id!==t.id)})}},"×"),
+        ))
+      )
+    ),
+    h("div",{className:"card"},
+      h("div",{className:"card-title"},h("span",null,"📢")," 최근 공지",h("span",{className:"extra",onClick:()=>setState({tab:"announce"})},"전체 →")),
+      ...state.announcements.slice(0,3).map(a=>h("div",{className:"list-item"},
+        h("div",{className:"list-dot",style:{background:a.priority==="urgent"?"var(--rose)":a.priority==="important"?"var(--amber)":"var(--blue)"}}),
+        h("div",{className:"list-body"},h("div",{className:"list-main"},a.title),h("div",{className:"list-sub"},`${a.author} · ${a.date}`))
+      ))
+    ),
+  );
+}
+
+function pageFolders() {
+  return h("div",{},
+    h("h2",{className:"page-title"},"📁 공유폴더"),
+    h("p",{className:"page-desc"},"8개 카테고리로 정리된 대치 공유 폴더 구조"),
+    ...FOLDERS.map(cat=>{
+      const open = state.expandedCats.includes(cat.id);
+      return h("div",{className:"card",style:{padding:"0",overflow:"hidden",marginBottom:"8px"}},
+        h("div",{className:"cat-header",onClick:()=>{
+          setState({expandedCats:open?state.expandedCats.filter(x=>x!==cat.id):[...state.expandedCats,cat.id]});
+        }},
+          h("div",{className:"cat-icon-wrap",style:{background:`${cat.color}15`,color:cat.color}},cat.icon),
+          h("div",{style:{flex:"1"}},h("div",{className:"cat-name",style:{color:cat.color}},cat.cat),h("div",{className:"cat-desc"},cat.desc)),
+          h("span",{className:"cat-meta",style:{background:`${cat.color}12`,color:cat.color}},`${cat.folders.length} 폴더 · ${cat.files.length} 파일`),
+          h("span",{className:"cat-arrow",style:{transform:open?"rotate(90deg)":""}},`▶`)
+        ),
+        ...(open?[h("div",{className:"cat-body"},
+          ...cat.folders.map((f,fi)=>{
+            const sk=`${cat.id}-${fi}`,so=state.expandedSubs[sk];
+            return h("div",{},
+              h("div",{className:"folder-row",onClick:()=>{if(f.ch){const u={...state.expandedSubs};u[sk]=!u[sk];setState({expandedSubs:u});}}},
+                h("span",null,"📁"),h("span",{style:{flex:"1"}},f.n),
+                f.ch?h("span",{style:{fontSize:"10px",color:"var(--text3)",transition:"transform 0.2s",transform:so?"rotate(90deg)":""}},`▶`):null
+              ),
+              ...(so&&f.ch?f.ch.map(c=>h("div",{className:"folder-row indent"},h("span",null,c.endsWith("/")?"📁":"📄"),c.replace("/",""))):[]
+              )
+            );
+          }),
+          ...(cat.files.length?[h("div",{style:{marginTop:"6px",paddingTop:"6px",borderTop:"1px solid var(--border)"}},
+            ...cat.files.map(f=>h("div",{className:"folder-row indent"},h("span",null,"📄"),f))
+          )]:[])
+        )]:[])
+      );
+    })
+  );
+}
+
+function pageCounsel() {
+  const gc=state.counsel.filter(c=>c.signal==="green").length;
+  const yc=state.counsel.filter(c=>c.signal==="yellow").length;
+  const rc=state.counsel.filter(c=>c.signal==="red").length;
+  return h("div",{},
+    h("h2",{className:"page-title"},"💬 상담 · 신호등 회의"),
+    h("p",{className:"page-desc"},"상담 일지 및 신호등 회의 현황"),
+    h("div",{className:"stats",style:{gridTemplateColumns:"repeat(3,1fr)"}},
+      statCard("🟢","양호 (Green)",gc,"정상 관리중","#10B981"),
+      statCard("🟡","주의 (Yellow)",yc,"모니터링 필요","#F59E0B"),
+      statCard("🔴","위험 (Red)",rc,"즉시 조치 필요","#F43F5E"),
+    ),
+    h("div",{className:"card"},
+      h("div",{className:"card-title"},h("span",null,"📝")," 상담/면담 기록"),
+      ...state.counsel.map(e=>h("div",{className:"list-item"},
+        h("div",{className:"list-dot",style:{background:e.signal==="red"?"var(--rose)":e.signal==="yellow"?"var(--amber)":"var(--emerald)"}}),
+        h("div",{className:"list-body"},h("div",{className:"list-main"},`${e.student} — ${e.type}`),h("div",{className:"list-sub"},`${e.note} · ${e.mgr}`)),
+        h("span",{className:"tag",style:{background:e.status==="완료"?"rgba(16,185,129,0.12)":"rgba(245,158,11,0.12)",color:e.status==="완료"?"var(--emerald)":"var(--amber)"}},e.status),
+        h("span",{style:{fontSize:"11px",color:"var(--text3)"}},e.date),
+      ))
+    ),
+    h("div",{className:"card"},
+      h("div",{className:"card-title"},h("span",null,"🚦")," 매니저별 신호등 회의 양식"),
+      h("div",{className:"g-auto"},
+        ...state.managers.map(m=>h("div",{style:{padding:"11px 7px",borderRadius:"var(--radius-sm)",border:"1px solid var(--border)",background:"var(--surface)",textAlign:"center",cursor:"pointer",transition:"all 0.2s"},
+          onMouseenter:e=>{e.currentTarget.style.borderColor=m.color;e.currentTarget.style.transform="translateY(-1px)"},
+          onMouseleave:e=>{e.currentTarget.style.borderColor="rgba(148,163,184,0.08)";e.currentTarget.style.transform=""}},
+          h("div",{style:{width:"30px",height:"30px",borderRadius:"8px",background:`${m.color}22`,color:m.color,display:"flex",alignItems:"center",justifyContent:"center",margin:"0 auto 5px",fontSize:"12px",fontWeight:"700"}},m.name[0]),
+          h("div",{style:{fontSize:"10px",color:"var(--text2)",fontWeight:"500"}},m.name),
+          h("div",{style:{fontSize:"8px",color:"var(--text3)"}},m.role),
+        ))
+      )
+    )
+  );
+}
+
+function pageSchedule() {
+  return h("div",{},
+    h("h2",{className:"page-title"},"🗓️ 스케줄 · 시간표"),
+    h("p",{className:"page-desc"},"일정 관리 및 주간/팀 스케줄"),
+    h("div",{className:"g2"},
+      h("div",{className:"card"},
+        h("div",{className:"card-title"},h("span",null,"📋")," 일정 시트"),
+        ...[{n:"대치_지점 일정_2025년",i:"🗓️",d:"연간 지점 주요 일정"},{n:"대치_주말 근무 시간 공유",i:"⏰",d:"주말 근무 배정표"},{n:"대치_학사일정 및 부교재 배포",i:"📚",d:"학사 일정 + 교재 스케줄"},{n:"내방상담 일정 관리",i:"👨‍👩‍👧",d:"학부모 내방 상담 일정"},{n:"1관 외출일지",i:"🚪",d:"학생 외출 기록"},{n:"대치_주말 관리 양식",i:"📝",d:"주말 운영 양식"}].map(x=>
+          h("div",{className:"sched-link"},h("span",{className:"sched-icon"},x.i),h("div",null,h("div",{className:"sched-name"},x.n),h("div",{className:"sched-desc"},x.d)))
+        )
+      ),
+      h("div",{className:"card"},
+        h("div",{className:"card-title"},h("span",null,"📅")," 주간/팀/포트폴리오"),
+        ...[{n:"주간계획표",d:`매니저별 개인 폴더 (${state.managers.length}명)`,c:"#3B82F6"},{n:"팀스케줄러",d:"팀 단위 일정 조율",c:"#10B981"},{n:"포트폴리오",d:"학생 포트폴리오 관리",c:"#8B5CF6"}].map(x=>
+          h("div",{className:"sched-block",onMouseenter:e=>e.currentTarget.style.borderColor=x.c,onMouseleave:e=>e.currentTarget.style.borderColor="rgba(148,163,184,0.08)"},
+            h("div",{className:"sched-block-title",style:{color:x.c}},x.n),h("div",{className:"sched-block-desc"},x.d))
+        ),
+        h("div",{style:{marginTop:"14px"}},h("div",{style:{fontSize:"12px",fontWeight:"500",color:"var(--text2)",marginBottom:"8px"}},"개별지도 관련"),
+          ...["일일시간표","튜터 스케줄","개별지도시간표","학습실 순회시트","대치_개별지도 순회"].map(x=>h("div",{className:"folder-row"},h("span",null,"📄"),x))
+        )
+      )
+    )
+  );
+}
+
+function pageAnnounce() {
+  return h("div",{},
+    h("h2",{className:"page-title"},"📢 공지 · 소통"),
+    h("p",{className:"page-desc"},"팀 공지사항 및 업무 공유"),
+    h("div",{className:"card"},
+      h("div",{className:"card-title"},"✏️ 새 공지 작성"),
+      h("textarea",{className:"input",placeholder:"매니저들에게 공유할 내용을 작성하세요...",value:state.newAnnounce,onInput:e=>{state.newAnnounce=e.target.value}}),
+      h("div",{style:{display:"flex",justifyContent:"flex-end",marginTop:"9px"}},
+        h("button",{className:"btn btn-blue",onClick:()=>{
+          if(state.newAnnounce.trim()){
+            const m=state.currentMgr;
+            setState({announcements:[{id:Date.now(),title:state.newAnnounce.slice(0,30)+(state.newAnnounce.length>30?"...":""),author:`${m.name}${m.role}`,date:new Date().toISOString().slice(0,10),priority:"normal",content:state.newAnnounce},...state.announcements],newAnnounce:""});
+          }
+        }},"게시")
+      )
+    ),
+    h("div",{className:"card"},
+      h("div",{className:"card-title"},"📋 전체 공지"),
+      ...state.announcements.map(a=>h("div",{className:"ann-item"},
+        h("div",{className:"ann-head"},
+          a.priority==="urgent"?h("span",{className:"ann-badge",style:{background:"rgba(244,63,94,0.15)",color:"var(--rose)"}},"긴급"):null,
+          a.priority==="important"?h("span",{className:"ann-badge",style:{background:"rgba(245,158,11,0.15)",color:"var(--amber)"}},"중요"):null,
+          h("span",{className:"ann-title"},a.title),
+          h("span",{className:"ann-del",onClick:()=>setState({announcements:state.announcements.filter(x=>x.id!==a.id)})},"×")
+        ),
+        h("div",{className:"ann-content"},a.content),
+        h("div",{className:"ann-meta"},`${a.author} · ${a.date}`)
+      ))
+    )
+  );
+}
+
+function pageDocs() {
+  const secs = [
+    {cat:"상담 · 면담",c:"#EC4899",items:["신호등 회의 양식","부원장 면담 관리 시트","개별지도 면담일지","학부모 내방 체크 시트"]},
+    {cat:"보고 · 계획",c:"#3B82F6",items:["월간 보고 양식","주간계획표","전략보고서","회의록.xlsx"]},
+    {cat:"학생 관리",c:"#10B981",items:["대기 관리 시트","대치 1관 관리 페이지","학생 TYPE, MBIT...","내부 학생 형제 자매..."]},
+    {cat:"수업 · 교재",c:"#8B5CF6",items:["교재분석","시험 대비 자료","숙제 및 특이사항 요약","학사일정 및 부교재..."]},
+    {cat:"성적 · 분석",c:"#F59E0B",items:["학생별 성적데이터","학교분석","모고분석프로그램","수시정시입시결과취..."]},
+    {cat:"운영 · 행정",c:"#06B6D4",items:["주말 관리 양식","회비내역표","학습실, 사물함 좌석...","지점 공용 사이트 아이디"]},
+  ];
+  return h("div",{},
+    h("h2",{className:"page-title"},"📄 문서 · 양식 허브"),
+    h("p",{className:"page-desc"},"자주 사용하는 문서와 양식 모음"),
+    h("div",{className:"g3"},
+      ...secs.map(sec=>h("div",{className:"doc-sec"},
+        h("div",{className:"doc-sec-title"},h("div",{className:"doc-sec-bar",style:{background:sec.c}}),sec.cat),
+        ...sec.items.map(it=>h("div",{className:"doc-file"},`📄 ${it}`))
+      ))
+    )
+  );
+}
+
+function pageTeam() {
+  const mgrs = state.managers;
+  return h("div",{},
+    h("h2",{className:"page-title"},"👥 팀 관리"),
+    h("p",{className:"page-desc"},"매니저 추가 · 수정 · 삭제"),
+    // Add button / form
+    state.showAddMgr
+      ? h("div",{className:"card",style:{display:"flex",gap:"10px",alignItems:"flex-end",flexWrap:"wrap"}},
+          h("div",{style:{flex:"1 1 150px"}},
+            h("div",{style:{fontSize:"10px",color:"var(--text3)",marginBottom:"4px"}},"이름"),
+            h("input",{className:"input",placeholder:"홍길동",value:state.newMgr.name,onInput:e=>{state.newMgr.name=e.target.value}})
+          ),
+          h("div",{style:{flex:"0 0 100px"}},
+            h("div",{style:{fontSize:"10px",color:"var(--text3)",marginBottom:"4px"}},"직급"),
+            h("select",{className:"input",onInput:e=>{state.newMgr.role=e.target.value}},
+              ...ROLES.map(r=>h("option",{value:r,selected:state.newMgr.role===r},r))
+            )
+          ),
+          h("div",null,
+            h("div",{style:{fontSize:"10px",color:"var(--text3)",marginBottom:"4px"}},"색상"),
+            h("div",{style:{display:"flex",gap:"3px",flexWrap:"wrap"}},
+              ...COLORS.slice(0,8).map(c=>h("div",{className:`color-dot${state.newMgr.color===c?" sel":""}`,style:{background:c},onClick:()=>{state.newMgr.color=c;render()}}))
+            )
+          ),
+          h("div",{style:{display:"flex",gap:"6px"}},
+            h("button",{className:"btn btn-green",onClick:()=>{
+              if(state.newMgr.name.trim()){
+                setState({managers:[...mgrs,{id:`m${Date.now()}`,name:state.newMgr.name,role:state.newMgr.role,color:state.newMgr.color}],showAddMgr:false,newMgr:{name:"",role:"CM",color:COLORS[0]}});
+              }
+            }},"추가"),
+            h("button",{className:"btn btn-outline",onClick:()=>setState({showAddMgr:false})},"취소")
+          )
+        )
+      : h("div",{style:{marginBottom:"16px"}},h("button",{className:"btn btn-blue",onClick:()=>setState({showAddMgr:true})},"+ 새 매니저 추가")),
+    // Grid
+    h("div",{className:"g3"},
+      ...mgrs.map(m=>{
+        const isEdit = state.editingMgr?.id===m.id;
+        return h("div",{className:"mgr-card",style:{borderColor:isEdit?m.color:""}},
+          isEdit
+            ? h("div",{},
+                h("div",{style:{display:"flex",gap:"7px",marginBottom:"8px"}},
+                  h("input",{className:"input",style:{flex:"1"},value:state.editingMgr.name,onInput:e=>{state.editingMgr.name=e.target.value}}),
+                  h("select",{className:"input",style:{width:"75px"},onInput:e=>{state.editingMgr.role=e.target.value}},
+                    ...ROLES.map(r=>h("option",{value:r,selected:state.editingMgr.role===r},r))
+                  )
+                ),
+                h("div",{style:{display:"flex",gap:"3px",marginBottom:"10px",flexWrap:"wrap"}},
+                  ...COLORS.map(c=>h("div",{className:`color-dot${state.editingMgr.color===c?" sel":""}`,style:{background:c,width:"18px",height:"18px"},onClick:()=>{state.editingMgr.color=c;render()}}))
+                ),
+                h("div",{style:{display:"flex",gap:"6px"}},
+                  h("button",{className:"btn btn-green",onClick:()=>setState({managers:mgrs.map(x=>x.id===m.id?{...state.editingMgr}:x),editingMgr:null})},"저장"),
+                  h("button",{className:"btn btn-outline",onClick:()=>setState({editingMgr:null})},"취소")
+                )
+              )
+            : h("div",{},
+                h("div",{className:"mgr-top"},
+                  h("div",{className:"mgr-avatar",style:{background:`${m.color}22`,color:m.color}},m.name[0]),
+                  h("div",null,h("div",{className:"mgr-name"},m.name),h("div",{className:"mgr-role"},m.role)),
+                  h("div",{className:"mgr-actions"},
+                    h("button",{className:"mgr-btn",title:"수정",onClick:()=>setState({editingMgr:{...m}})},"✏️"),
+                    state.deleteConfirm===m.id
+                      ? h("span",{style:{display:"flex",gap:"4px",alignItems:"center"}},
+                          h("span",{style:{fontSize:"10px",color:"var(--rose)",cursor:"pointer",fontWeight:"600"},onClick:()=>{
+                            const u=mgrs.filter(x=>x.id!==m.id);
+                            setState({managers:u,deleteConfirm:null,currentMgr:state.currentMgr.id===m.id&&u.length?u[0]:state.currentMgr});
+                          }},"확인"),
+                          h("span",{style:{fontSize:"10px",color:"var(--text3)",cursor:"pointer"},onClick:()=>setState({deleteConfirm:null})},"취소")
+                        )
+                      : h("button",{className:"mgr-btn",title:"삭제",onClick:()=>setState({deleteConfirm:m.id})},"🗑️")
+                  )
+                ),
+                h("div",{className:"mgr-tags"},
+                  ...["신호등 회의","주간계획","월간보고"].map(t=>h("span",{className:"mgr-tag"},t))
+                )
+              )
+        );
+      })
+    )
+  );
+}
+
+// ===== RENDER =====
+const PAGES = {home:pageHome,folders:pageFolders,counsel:pageCounsel,schedule:pageSchedule,announce:pageAnnounce,docs:pageDocs,team:pageTeam};
+
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+  const m = state.currentMgr;
+
+  // Header
+  const mgrSelect = h("select",{className:"mgr-select",onInput:e=>{
+    const found=state.managers.find(x=>x.id===e.target.value);
+    if(found) setState({currentMgr:found});
+  }}, ...state.managers.map(x=>h("option",{value:x.id,selected:x.id===m.id},`${x.name} (${x.role})`)));
+
+  app.append(
+    h("header",{className:"header"},
+      h("div",{className:"header-left"},
+        h("div",{className:"logo"},"EP"),
+        h("div",{className:"brand"},h("h1",null,"EDUPLEX"),h("p",null,"대치점 매니저 허브"))
+      ),
+      h("div",{className:"header-right"},h("span",{className:"clock"},clock()),mgrSelect)
+    ),
+    h("div",{className:"layout"},
+      // Sidebar
+      h("nav",{className:"sidebar"},
+        ...TABS.map(t=>h("div",{className:`nav-item${state.tab===t.id?" active":""}`,onClick:()=>setState({tab:t.id})},
+          h("span",{className:"nav-icon"},t.icon),t.label
+        )),
+        h("div",{className:"sidebar-footer"},
+          h("div",{className:"label"},"로그인"),
+          h("div",{className:"sidebar-user"},
+            h("div",{className:"sidebar-avatar",style:{background:`${m.color}22`,color:m.color}},m.name[0]),
+            h("div",null,h("div",{className:"sidebar-name"},m.name),h("div",{className:"sidebar-role"},m.role))
+          )
+        )
+      ),
+      // Content
+      h("main",{className:"content"},(PAGES[state.tab]||pageHome)())
+    )
+  );
+}
+
+render();
+setInterval(()=>{const el=document.querySelector(".clock");if(el)el.textContent=clock();},30000);
+</script>
+</body>
+</html>
